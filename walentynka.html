@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+height: 8px;
+top: -10px;
+animation: fall 3s linear forwards;
+z-index: 20;
+}
+
+
+@keyframes fall {
+to {
+transform: translateY(110vh) rotate(720deg);
+}
+}
+
+
+iframe {
+display: none;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Lilka... 💕 Czy zostaniesz moją walentynką?</h1>
+
+
+<div class="buttons" id="area">
+<button id="yes">Tak</button>
+<button id="no">Nie</button>
+</div>
+
+
+<div class="message" id="msg">Wiedziałem!!! 😍💘</div>
+</div>
+
+
+<!-- Ukryty odtwarzacz YouTube -->
+<iframe id="song" width="0" height="0" allow="autoplay"></iframe>
+
+
+<script>
+const noBtn = document.getElementById("no");
+const area = document.getElementById("area");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+const song = document.getElementById("song");
+
+
+// Uciekający przycisk "Nie"
+noBtn.addEventListener("mouseenter", () => {
+const areaRect = area.getBoundingClientRect();
+const btnRect = noBtn.getBoundingClientRect();
+
+
+const maxX = areaRect.width - btnRect.width;
+const maxY = areaRect.height - btnRect.height;
+
+
+const x = Math.random() * maxX;
+const y = Math.random() * maxY;
+
+
+noBtn.style.left = `${x}px`;
+noBtn.style.top = `${y}px`;
+});
+
+
+// Kliknięcie TAK
+yesBtn.addEventListener("click", () => {
+msg.style.display = "block";
+
+
+// Elvis Presley – Can't Help Falling in Love (autoplay)
+song.src = "https://www.youtube.com/embed/oB0Htw7zVOk?autoplay=1";
+
+
+launchConfetti();
+});
+
+
+// Lecące serduszka
+setInterval(() => {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerText = "❤";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+
+document.body.appendChild(heart);
+
+
+setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+
+// Konfetti
+function launchConfetti() {
+for (let i = 0; i < 80; i++) {
+const c = document.createElement("div");
+c.className = "confetti";
+c.style.left = Math.random() * 100 + "vw";
+c.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+c.style.animationDuration = Math.random() * 2 + 2 + "s";
+document.body.appendChild(c);
+
+
+setTimeout(() => c.remove(), 4000);
+}
+}
+</script>
+</body>
+</html>
